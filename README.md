@@ -1,7 +1,7 @@
-# 🤰 Backapp — 임신·출산 통합 케어 플랫폼 백엔드
+# 🩺 NESTEP Doctor — 임신·출산 통합 케어 플랫폼 의료진 웹
 
-산모와 보호자, 의료진, 관리자를 하나로 연결하는 **임신·출산 통합 케어 서비스**의 백엔드 서버입니다.
-임신 주차 관리, 증상·검진 기록, AI 조산 위험도 예측, 의료진 연동, 병원 지도, 커뮤니티, 베이비샵, 정부 지원 정책 안내까지 제공합니다.
+의료진이 사용하는 **임신·출산 통합 케어 서비스**의 웹 프론트엔드입니다.
+면허 인증을 거친 의료진이 담당 산모와 연결해 검진 기록 작성 · 정정, AI 위험도 확인, 방문 일정 관리, 공유 기록 열람을 할 수 있습니다.
 
 <br>
 
@@ -9,11 +9,11 @@
 
 - [주요 기능](#-주요-기능)
 - [기술 스택](#-기술-스택)
-- [시스템 구조](#-시스템-구조)
+- [시스템 구조](#️-시스템-구조)
 - [프로젝트 구조](#-프로젝트-구조)
-- [AI 위험도 예측 모델](#-ai-위험도-예측-모델)
-- [의료진 면허증 위조 판별 AI](#-의료진-면허증-이미지-위조-판별-ai)
-- [API 개요](#-api-개요)
+- [의료진 이용 흐름](#-의료진-이용-흐름)
+- [AI 위험도 확인](#-ai-위험도-확인)
+- [화면 구성](#️-화면-구성)
 - [시작하기](#-시작하기)
 - [테스트](#-테스트)
 - [관련 문서](#-관련-문서)
@@ -22,36 +22,29 @@
 
 ## ✨ 주요 기능
 
-### 👩 산모 · 보호자
+### 🔑 가입 · 인증
 | 기능 | 설명 |
 |---|---|
-| **소셜 로그인** | 카카오 · 네이버 · 구글 OAuth (웹/앱 리다이렉트 분리), JWT + Redis 토큰 관리 |
-| **임신 정보 관리** | 출산 예정일·임신 주차 자동 계산, 태아 정보, 임신 종료(출산 결과) 기록 |
-| **캘린더 · 증상 기록** | 검진·방문 일정 관리, 일별 증상 기록 |
-| **산전 검진 기록** | 혈압·체중 등 검진 결과 입력 및 이력 조회 |
-| **AI 위험도 예측** | 검진 데이터를 바탕으로 조산 / 산모 위험도 예측 및 분류 |
-| **보호자 연동** | 보호자 초대·권한 관리, 보호자 알림 |
-| **병원 지도** | 전국 산부인과·병원 데이터 기반 주변 병원 검색 |
-| **커뮤니티** | 게시글 · 댓글 · 장소 태그 · 신고 기능 |
-| **베이비샵** | 상품 · 장바구니 · 쿠폰 · 주문 · 결제(PG) · 리뷰 · 문의 · 반품 |
-| **정부 지원 정책** | 공공데이터포털(정부24) 혜택 정보 자동 수집 · 맞춤 신청 기간 안내 |
-| **알림** | 방문 일정 리마인더, FCM 푸시 알림 |
+| **의료진 소셜 로그인** | 일반 회원과 분리된 의료진 전용 로그인 |
+| **의료진 정보 입력** | 직종 · 면허번호 등 기본 정보 입력 |
+| **면허증 제출** | 면허증 이미지 업로드, 제출 전 미리보기 |
+| **검토 상태 확인** | 관리자 검토 대기 · 승인 · 반려(사유) 확인, 재제출 |
 
-### 🩺 의료진
+### 👩 산모 관리
 | 기능 | 설명 |
 |---|---|
-| **의료진 가입 · 면허 검증** | 면허증 업로드(S3), 관리자 검토, AI 이미지 위조 판별 |
-| **산모 연결 요청** | 의료진 ↔ 산모 연결 요청 및 수락 |
-| **검진 기록 열람 · 작성** | 산모 동의 기반 기록 열람, 검진 입력, 비공개 메모 |
-| **기록 정정 · 수정 이력** | 검진 기록 수정 시 리비전(이력) 관리 |
-| **방문 일정 관리** | 산모 방문 일정 등록 및 알림 연동 |
-| **공유 정보 조회** | 산모 증상 · 보호자 연락처 조회 |
+| **대시보드** | 담당 산모, 새 연결 요청, 오늘의 방문 일정, 최근 검진 기록 요약 |
+| **산모 연결** | 산모에게 연결 요청 · 연결 및 관리 상태 확인 |
+| **산모 상세** | 산모 기본 정보 · 연락처 · 증상 기록 조회 |
+| **방문 일정** | 산모 방문 일정 등록 · 관리 (산모 알림 연동) |
 
-### 🛠️ 관리자
-- 관리자 계정 로그인
-- 의료진 면허 검토 · 승인
-- **AI 면허증 이미지 위조 판별** (의심 영역 히트맵 제공) 및 AI·관리자 판정 비교 로그
-- 지원 정책 수집 관리
+### 📋 검진 기록
+| 기능 | 설명 |
+|---|---|
+| **검진 기록 작성** | 혈압 · 체중 · 키 · 임신 이력 · 흡연 이력 등 입력, 의료진 메모 |
+| **기록 정정 · 이력** | 기록 수정 시 버전별 변경 이력 비교 |
+| **AI 위험도 확인** | 입력값 기반 위험 분석 결과, 위험도 변화 이력 |
+| **공유 기록 열람** | 산모가 열람을 허락한 검진 기록 · 이력 조회 |
 
 <br>
 
@@ -59,254 +52,158 @@
 
 | 구분 | 기술 |
 |---|---|
-| **Language** | ![Python](https://img.shields.io/badge/Python_3.12-3776AB?style=flat-square&logo=python&logoColor=white) |
-| **Framework** | ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![Uvicorn](https://img.shields.io/badge/Uvicorn-499848?style=flat-square&logo=gunicorn&logoColor=white) ![Pydantic](https://img.shields.io/badge/Pydantic_v2-E92063?style=flat-square&logo=pydantic&logoColor=white) |
-| **Database** | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white) ![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy_2.0_(async)-D71F00?style=flat-square&logo=sqlalchemy&logoColor=white) |
-| **Cache / Token** | ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white) |
-| **Storage** | ![AWS S3](https://img.shields.io/badge/AWS_S3-569A31?style=flat-square&logo=amazons3&logoColor=white) |
-| **AI / ML** | ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white) ![XGBoost](https://img.shields.io/badge/XGBoost-189FDD?style=flat-square) ![CatBoost](https://img.shields.io/badge/CatBoost-FFCC00?style=flat-square) ![LightGBM](https://img.shields.io/badge/LightGBM-02569B?style=flat-square) |
-| **Auth** | JWT (PyJWT, python-jose), bcrypt, OAuth 2.0 (Kakao · Naver · Google) |
-| **Push** | Firebase Cloud Messaging |
-| **Dev Tools** | Conda, pytest, ngrok |
+| **Language** | ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) |
+| **Framework** | ![Next.js](https://img.shields.io/badge/Next.js_16_(App_Router)-000000?style=flat-square&logo=nextdotjs&logoColor=white) ![React](https://img.shields.io/badge/React_19-61DAFB?style=flat-square&logo=react&logoColor=black) |
+| **Styling** | ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) ![shadcn/ui](https://img.shields.io/badge/shadcn/ui-000000?style=flat-square&logo=shadcnui&logoColor=white) |
+| **Server State** | ![TanStack Query](https://img.shields.io/badge/TanStack_Query-FF4154?style=flat-square&logo=reactquery&logoColor=white) |
+| **Client State** | ![Zustand](https://img.shields.io/badge/Zustand-443E38?style=flat-square) |
+| **Form** | ![React Hook Form](https://img.shields.io/badge/React_Hook_Form-EC5990?style=flat-square&logo=reacthookform&logoColor=white) |
+| **Dev Tools** | ESLint, Prettier |
 
 <br>
 
 ## 🏗️ 시스템 구조
 
 ```
-┌──────────────┐   ┌──────────────┐   ┌──────────────┐
-│  산모·보호자   │   │   의료진 웹    │   │  관리자 웹     │
-│ (Web / App)  │   │              │   │              │
-└──────┬───────┘   └──────┬───────┘   └──────┬───────┘
-       └──────────────────┼──────────────────┘
-                          ▼
-                ┌───────────────────┐
-                │  FastAPI Backend  │──── AI 위험도 예측 (PyTorch · XGBoost · CatBoost)
-                └─────────┬─────────┘──── 면허증 위조 판별 서비스 (PyTorch · timm, :8765)
-       ┌──────────┬───────┼──────────┬──────────────┐
-       ▼          ▼       ▼          ▼              ▼
-  PostgreSQL    Redis   AWS S3   Firebase FCM   공공데이터포털(정부24)
+┌──────────────────────────────┐
+│        브라우저 (의료진)          │
+└──────────────┬───────────────┘
+               ▼
+     ┌───────────────────┐
+     │  Next.js Doctor   │
+     │  (localhost:3001) │
+     └─────────┬─────────┘
+               │  REST API (/doctors/auth, /doctors/auth/workspace)
+               ▼
+     ┌───────────────────┐
+     │  FastAPI Backend  │──── AI 위험도 예측
+     │  (localhost:10000)│──── AWS S3 (면허증 이미지)
+     └───────────────────┘
 ```
 
-**레이어 구조**: `API(Router)` → `Service` → `Repository` → `Model(ORM)`
-요청/응답 검증은 `Schema(Pydantic)`, 인증은 `Dependency`에서 처리합니다.
+**레이어 구조**: `page.tsx` → `_components` → `lib` → `api`
+위험도 · 방문 일정 등 화면 공통 계산은 `lib`에 모아 둡니다.
 
 <br>
 
 ## 📁 프로젝트 구조
 
 ```
-backapp/
-├── src/
-│   ├── main.py                 # FastAPI 앱 진입점 (lifespan, 라우터 등록)
-│   └── app/
-│       ├── api/                # 라우터 (엔드포인트)
-│       │   ├── shop/           #   베이비샵 (상품·장바구니·주문·결제·리뷰·문의·쿠폰)
-│       │   └── support/        #   정부 지원 정책
-│       ├── service/            # 비즈니스 로직 (AI 예측, 알림 스케줄러 등)
-│       ├── repository/         # DB 접근 계층
-│       ├── model/              # SQLAlchemy ORM 모델
-│       ├── schema/             # Pydantic 요청/응답 스키마
-│       ├── dependency/         # 인증 등 의존성 주입
-│       ├── infrastructure/     # PostgreSQL · Redis · S3 · PG · 외부 API 클라이언트
-│       ├── config/             # AI 모델 가중치 · 서빙 설정 · 위험 피처 정의
-│       ├── security/           # CORS · 보안 헤더
-│       ├── enum/               # 열거형
-│       └── util/               # 임신 주차·예정일 계산, JWT, 이미지 처리 등
-├── migrations/                 # SQL 마이그레이션
-├── scripts/                    # 시드 데이터 · 동기화 스크립트
-├── data/                       # 병원 CSV, 임신 가이드, 상품 데이터
-├── tests/                      # pytest 테스트
-├── environment.yaml            # Conda 환경 정의
-├── requirements-risk.txt       # 모델 추론 추가 패키지
-└── .env.example                # 환경 변수 템플릿
+frontapp_doctor/
+├── app/
+│   ├── (auth)/                 # 로그인 · 온보딩(정보 입력 · 면허 제출 · 미리보기) · 검토 상태
+│   └── (protected)/            # 대시보드 · 담당 산모 · 공유 기록 · 마이페이지
+├── api/
+│   ├── auth/                   # 의료진 인증 API
+│   └── doctor/                 # 산모 · 검진 기록 · 위험도 · 일정 API
+├── components/doctor/          # 의료진 화면 공통 컴포넌트 (레이아웃 · 산모 메뉴 · 예측 안내)
+├── lib/                        # 위험도 · 방문 일정 · 공통 유틸
+├── types/                      # 타입 정의
+├── styles/                     # 폰트 · 테마
+└── public/                     # 정적 파일
 ```
 
 <br>
 
-## 🧠 AI 위험도 예측 모델
+## 🔄 의료진 이용 흐름
 
-산전 검진 데이터를 기반으로 **조산(Preterm) 위험도**와 **산모 위험도**를 예측합니다.
+```
+소셜 로그인 → 의료진 정보 입력 → 면허증 업로드 → 관리자 검토(승인)
+      → 산모 연결 요청 → 산모 수락 → 검진 기록 작성 · 위험도 확인 · 방문 일정 관리
+```
 
-### 입력 피처
-| 피처 | 설명 |
-|---|---|
-| `maternal_age_years` | 산모 나이 |
-| `parity` | 출산 경험 횟수 |
-| `systolic_bp_mmhg` / `diastolic_bp_mmhg` | 수축기 / 이완기 혈압 |
-| `gestational_age_at_visit_weeks` | 검진 시 임신 주수 |
-| `maternal_weight_kg` | 산모 체중 |
-| `prior_preterm` | 이전 조산 이력 |
-
-### 모델 구성
-| 모델 | 비고 |
-|---|---|
-| 로지스틱 회귀 | PyTorch |
-| 랜덤 포레스트 | |
-| XGBoost | |
-| MLP 신경망 | PyTorch |
-| Tabular ResNet | PyTorch |
-| **앙상블 (Soft Voting)** | ✅ 최종 서빙 모델 (`cpp-voting-v2`) |
-| 앙상블 (Stacking) | 비교 실험 |
-
-- 학습 데이터: 약 **5.2만 건** (train 41,483 / test 10,419)
-- 확률 보정(Calibration) 적용 후 서빙
-- 산모 위험도 모델은 **CatBoost / LightGBM** 기반
-- 예측 결과는 위험도 단계(Triage)로 분류되어 산모·의료진 화면에 제공됩니다.
-
-> ⚠️ 본 예측 결과는 참고용이며 의학적 진단을 대체하지 않습니다.
+- 면허 검토가 승인되기 전에는 `/verification`에서 진행 상태만 확인할 수 있고, 반려되면 사유를 확인해 다시 제출합니다.
+- 산모의 검진 기록은 **산모가 동의한 범위 안에서만** 열람할 수 있습니다.
+- 관리가 종료된 임신은 읽기 전용으로 표시됩니다.
 
 <br>
 
-## 🔍 의료진 면허증 이미지 위조 판별 AI
+## 🧠 AI 위험도 확인
 
-관리자가 의료진 가입 신청을 검토할 때, 제출된 **면허증 이미지의 편집·합성 흔적**을 AI로 분석해 판단을 돕습니다.
+검진 기록을 저장하면 백엔드의 AI 모델이 산모의 위험도를 예측하고, 의료진 화면에서 결과를 확인합니다.
 
-### 동작 흐름
-```
-관리자 "이미지 위조 분석 실행"
-        │
-        ▼
-POST /admin/doctors/{doctor_id}/license-forgery-check
-        │  ① S3에서 면허증 이미지 임시 URL(120초) 발급 후 다운로드
-        │  ② 위조 판별 서비스(image-verification)의 /verify 로 전송 (X-API-Key 인증)
-        ▼
-위조 판별 서비스 (PyTorch · timm, 별도 프로세스)
-        │  위조 점수 · 의심 영역 · 히트맵 반환
-        ▼
-관리자 화면에 결과 표시 → 관리자가 최종 승인 / 반려
-```
-
-### 분석 결과
-| 항목 | 설명 |
+| 화면 | 설명 |
 |---|---|
-| `score` | 이미지 전체의 위조 점수 |
-| `seg_max` | 픽셀 단위 위조 영역 분할(Segmentation) 결과의 최댓값 |
-| `regions` | 위조가 의심되는 영역 좌표와 영역별 점수 |
-| `heatmap_png` | 의심 영역 히트맵 이미지 |
-| `thresholds` | 판정 기준값 (`review`, `high_risk`) |
+| **입력값 · 위험 분석** | 예측에 사용된 검진 입력값과 위험도 결과 |
+| **기록과 예측 연결** | 어떤 검진 기록 버전으로 예측했는지 표시 |
+| **위험도 변화 이력** | 검진 회차별 위험도 추이 |
+| **이 버전의 예측 · 검토 내용** | 기록 정정 시 버전별 예측 결과 비교 |
 
-### 판정 단계
-| 단계 | 표시 | 의미 |
-|---|---|---|
-| `NO_SIGNAL` | 특이 신호 없음 | 편집 흔적이 두드러지지 않음 (**진본 확인이 아님**) |
-| `REVIEW` | 추가 확인 필요 | 일부 영역에서 편집·합성 흔적 감지 |
-| `HIGH_RISK` | 위조 의심 높음 | 편집·합성 흔적이 강하게 감지됨 |
-
-### AI 판정 · 사람 판정 기록
-- AI 결과와 관리자의 최종 판정(승인/반려)을 `license_forgery_logs` 테이블에 **의료진 · 제출 회차 단위**로 함께 저장합니다.
-- 개인정보 보호를 위해 **이미지 · 이름 · 연락처는 저장하지 않고** 의료진 id와 제출 회차만 남깁니다.
-- `GET /admin/forgery-log`에서 AI 판정과 관리자 판정의 일치율을 확인할 수 있고, CSV로 내보낼 수 있습니다 (`/admin/forgery-log/export.csv`).
-- 이 기록은 판정 기준값을 조정하고 모델 성능을 검증하는 데 사용합니다.
-
-### 서비스 실행
-- 백엔드를 시작하면 위조 판별 서비스(`image-verification` 저장소)도 **자동으로 함께 실행**됩니다 (기본 포트 `8765`).
-- 서비스 코드나 `FORGERY_API_KEY`가 없으면 건너뛰고, 실행에 실패해도 백엔드는 정상적으로 시작됩니다.
-
-| 환경 변수 | 설명 |
-|---|---|
-| `FORGERY_API_KEY` | 위조 판별 서비스 인증 키 |
-| `FORGERY_SERVICE_URL` | 서비스 주소 (기본 `http://127.0.0.1:8765`) |
-| `FORGERY_SERVICE_DIR` | 서비스 코드(`api.py`) 경로 (기본: backapp 옆 `image-verification/ai-training/serving`) |
-| `FORGERY_PYTHON` | torch · timm이 설치된 Python 경로 (비우면 백엔드와 같은 Python) |
-| `FORGERY_MODEL_ID` | 로그에 남길 모델 버전 |
-
-> ⚠️ AI 분석 결과는 **참고용**이며, 최종 승인 여부는 반드시 관리자가 직접 확인해 결정합니다.
+> ⚠️ AI 예측 결과는 참고용이며 의학적 진단을 대체하지 않습니다.
 
 <br>
 
-## 🔗 API 개요
+## 🗺️ 화면 구성
 
-서버 실행 후 아래에서 전체 API 문서를 확인할 수 있습니다.
-- Swagger UI: `http://localhost:10000/docs`
-- ReDoc: `http://localhost:10000/redoc`
-
-| Prefix | 설명 |
+| 경로 | 설명 |
 |---|---|
-| `/auth` | 회원 소셜 로그인 · 토큰 |
-| `/users` | 회원 정보 · 마이페이지 · 보호자 |
-| `/main` | 메인 페이지 |
-| `/pregnancies` | 임신 정보 · 캘린더 · 증상 · 의료진 연결/공유/열람 동의 |
-| `/prenatal-records` | 산전 검진 기록 · 위험도 예측 |
-| `/ai` | AI 관련 기능 |
-| `/maps` | 병원 지도 검색 |
-| `/communities` | 커뮤니티 게시글 · 댓글 |
-| `/babyshop` | 베이비샵 (상품 · 장바구니 · 주문 · 결제 · 리뷰 · 문의 · 쿠폰) |
-| `/support-policies` | 정부 지원 정책 조회 |
-| `/doctors`, `/doctors/auth` | 의료진 가입 · 로그인 · 면허 검증 |
-| `/doctors/auth/workspace` | 의료진 업무 공간 (산모 · 기록 · 일정 · 공유 정보) |
-| `/admin` | 관리자 |
-| `/s3` | 파일 업로드 |
+| `/login` | 로그인 |
+| `/onboarding`, `/onboarding/license`, `/onboarding/preview` | 의료진 정보 입력 · 면허증 업로드 · 제출 전 확인 |
+| `/verification` | 면허 검토 상태 |
+| `/dashboard` | 대시보드 |
+| `/patients`, `/patients/connect` | 담당 산모 목록 · 연결 요청 |
+| `/patients/[pregnancyId]` | 산모 상세 |
+| `/patients/[pregnancyId]/records` | 검진 기록 목록 · 작성(`/new`) · 수정(`/edit`) · 이력(`/history`) |
+| `/patients/[pregnancyId]/risks` | 위험도 분석 · 변화 이력 |
+| `/patients/[pregnancyId]/appointments` | 방문 일정 |
+| `/directory`, `/directory/[pregnancyId]/records` | 공유받은 검진 기록 열람 · 이력 |
+| `/my` | 마이페이지 |
 
 <br>
 
 ## 🚀 시작하기
 
 ### 1. 사전 준비
-- [Miniconda / Anaconda](https://docs.conda.io/)
-- PostgreSQL
-- Redis
-- AWS S3 버킷
+- [Node.js](https://nodejs.org/) 20 이상
+- 실행 중인 [backapp](https://github.com/kdt-Pororo/backapp) 서버 (기본 `http://localhost:10000`)
 
 ### 2. 저장소 클론
 ```bash
-git clone https://github.com/kdt-Pororo/backapp.git
-cd backapp
+git clone https://github.com/kdt-Pororo/frontapp-doctor.git
+cd frontapp-doctor
 ```
 
-### 3. 가상환경 생성
+### 3. 패키지 설치
 ```bash
-conda env create -f environment.yaml
-conda activate backapp
-
-# 기존 환경에 모델 추론 패키지만 추가할 경우
-python -m pip install -r requirements-risk.txt
+npm install
 ```
-> GPU(CUDA) / CPU / Intel XPU 환경에 따라 `environment.yaml`의 PyTorch 항목 주석을 조정하세요.
 
 ### 4. 환경 변수 설정
-`.env.example`을 복사해 `.env`를 만들고 값을 채웁니다.
+`.env.example`을 복사해 `.env.local`을 만들고 값을 채웁니다.
 ```bash
-cp .env.example .env
+cp .env.example .env.local
 ```
 
 | 구분 | 주요 변수 |
 |---|---|
-| DB | `POSTGRESQL_DATABASE_URL` |
-| JWT | `SECRET_KEY`, `ALGORITHM`, `REFRESH_TOKEN_PREFIX`, `TOKEN_BLACKLIST_PREFIX` |
-| Redis | `REDIS_HOST`, `REDIS_PORT`, `REDIS_DB`, `REDIS_PASSWORD` |
-| AWS | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `AWS_S3_BUCKET` |
-| OAuth | `GOOGLE_*`, `KAKAO_*`, `NAVER_*` (웹 `*_REDIRECT_URI` / 앱 `*_APP_REDIRECT_URI`) |
-| 의료진·관리자 | `DOCTOR_FRONTEND_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`, `DOCTOR_VERIFICATION_S3_BUCKET` |
-| 지원 정책 | `SUPPORT_GOV24_API_KEY`, `SUPPORT_SCHEDULER_ENABLED`, `SUPPORT_SCHEDULE_TIME` |
-| 위조 판별 | `FORGERY_API_KEY`, `FORGERY_PYTHON` (선택: `FORGERY_SERVICE_URL`, `FORGERY_SERVICE_DIR`) |
+| Backend | `NEXT_PUBLIC_BACKEND_URL` (예: `http://localhost:10000`) |
+| 산모 웹 | `NEXT_PUBLIC_USER_WEB_URL` (기본 `http://localhost:3000`) |
 
-> 🔒 `.env`, API 키, Firebase 서비스 계정 키는 절대 커밋하지 마세요.
+> 🔒 `.env.local`은 절대 커밋하지 마세요.
 
-### 5. 서버 실행
+### 5. 개발 서버 실행
+backapp의 `DOCTOR_FRONTEND_URL` 기본값에 맞춰 **3001 포트**로 실행합니다.
 ```bash
-cd src
-uvicorn main:app --reload --port 10000
+npm run dev -- -p 3001
 ```
 
-서버가 시작되면 테이블 생성, 병원 데이터·더미 데이터 시드, Redis·S3 연결, 알림/정책 수집 스케줄러가 자동으로 실행됩니다.
+접속: http://localhost:3001
 
-### 6. (선택) 모바일 앱 연동
-실기기에서 소셜 로그인·푸시 알림을 테스트하려면 ngrok으로 로컬 서버를 외부에 노출합니다.
+### 6. (선택) 프로덕션 빌드
 ```bash
-ngrok http --domain=<내도메인> 127.0.0.1:10000
+npm run build
+npm run start -- -p 3001
 ```
-자세한 방법은 [TEAM_SETUP_NGROK_FIREBASE.md](TEAM_SETUP_NGROK_FIREBASE.md)를 참고하세요.
 
 <br>
 
 ## 🧪 테스트
 
 ```bash
-pytest tests
+npm run lint
 ```
 
-인증, 임신·검진 기록, 위험도 예측, 의료진 기능, 보호자 권한, 베이비샵 주문·결제, 지원 정책 수집 등에 대한 테스트가 포함되어 있습니다.
+ESLint로 코드 규칙을 검사합니다. 의료진 기능의 API 테스트는 backapp의 `tests/test_doctor_*.py`에 있습니다.
 
 <br>
 
@@ -314,14 +211,26 @@ pytest tests
 
 | 문서 | 내용 |
 |---|---|
-| [TEAM_SETUP_NGROK_FIREBASE.md](TEAM_SETUP_NGROK_FIREBASE.md) | ngrok · 개발 빌드 · Firebase 푸시 세팅 가이드 |
-| [DOCTOR_VERIFICATION.md](DOCTOR_VERIFICATION.md) | 의료진 가입 · 면허 검토 |
-| [DOCTOR_PATIENT_REQUESTS.md](DOCTOR_PATIENT_REQUESTS.md) | 의료진 · 산모 연결 요청 |
-| [DOCTOR_RECORD_ACCESS.md](DOCTOR_RECORD_ACCESS.md) | 의료진 산모 조회 · 검진 기록 열람 |
-| [DOCTOR_RECORD_RISK_FOUNDATION.md](DOCTOR_RECORD_RISK_FOUNDATION.md) | 검진 입력과 위험도 모델 |
-| [DOCTOR_RECORD_REVISIONS.md](DOCTOR_RECORD_REVISIONS.md) | 검진 기록 정정 · 수정 이력 |
-| [DOCTOR_APPOINTMENTS.md](DOCTOR_APPOINTMENTS.md) | 의료진 방문 일정 |
-| [DOCTOR_SHARED_CONTEXT.md](DOCTOR_SHARED_CONTEXT.md) | 산모 증상 · 보호자 연락처 조회 |
+| [backapp README](https://github.com/kdt-Pororo/backapp#readme) | 백엔드 API · AI 위험도 모델 |
+| [DOCTOR_VERIFICATION.md](https://github.com/kdt-Pororo/backapp/blob/main/DOCTOR_VERIFICATION.md) | 의료진 가입 · 면허 검토 |
+| [DOCTOR_PATIENT_REQUESTS.md](https://github.com/kdt-Pororo/backapp/blob/main/DOCTOR_PATIENT_REQUESTS.md) | 의료진 · 산모 연결 요청 |
+| [DOCTOR_RECORD_ACCESS.md](https://github.com/kdt-Pororo/backapp/blob/main/DOCTOR_RECORD_ACCESS.md) | 의료진 산모 조회 · 검진 기록 열람 |
+| [DOCTOR_RECORD_RISK_FOUNDATION.md](https://github.com/kdt-Pororo/backapp/blob/main/DOCTOR_RECORD_RISK_FOUNDATION.md) | 검진 입력과 위험도 모델 |
+| [DOCTOR_RECORD_REVISIONS.md](https://github.com/kdt-Pororo/backapp/blob/main/DOCTOR_RECORD_REVISIONS.md) | 검진 기록 정정 · 수정 이력 |
+| [DOCTOR_APPOINTMENTS.md](https://github.com/kdt-Pororo/backapp/blob/main/DOCTOR_APPOINTMENTS.md) | 의료진 방문 일정 |
+| [DOCTOR_SHARED_CONTEXT.md](https://github.com/kdt-Pororo/backapp/blob/main/DOCTOR_SHARED_CONTEXT.md) | 산모 증상 · 보호자 연락처 조회 |
+
+<br>
+
+## 🔗 관련 저장소
+
+| 저장소 | 설명 |
+|---|---|
+| [backapp](https://github.com/kdt-Pororo/backapp) | FastAPI 백엔드 · AI 모델 |
+| [frontapp](https://github.com/kdt-Pororo/frontapp) | 산모 · 보호자 웹 |
+| [frontapp-doctor](https://github.com/kdt-Pororo/frontapp-doctor) | 의료진 웹 (현재 저장소) |
+| [frontapp-admin](https://github.com/kdt-Pororo/frontapp-admin) | 관리자 웹 |
+| [mobileapp](https://github.com/kdt-Pororo/mobileapp) | 산모 · 보호자 모바일 앱 |
 
 <br>
 
@@ -329,12 +238,8 @@ pytest tests
 
 | 이름 | 역할 | GitHub |
 |---|---|---|
-| **shoh03** | 회원 · 소셜 로그인(OAuth/JWT), 임신 정보 · 홈 화면, 캘린더, 산전 검진 기록, 임신 종료 처리, 병원 지도 | [@shoh03](https://github.com/shoh03) |
-| **jin05103-prog** | 의료진 가입 · 로그인, 산모 연결 요청, 검진 기록 작성 · 열람 · 수정 이력, 방문 일정 · 알림, 위험도 예측 연동 | [@jin05103-prog](https://github.com/jin05103-prog) |
-| **Bucheo** | 커뮤니티(게시글 · 댓글 · 신고), 관리자 페이지 · 계정, 면허증 위조 판별 AI 연동, 조산 예측 앙상블 모델 | [@Bucheo](https://github.com/Bucheo) |
-| **2-si-u** | 메인 페이지, 증상 기록 | [@2-si-u](https://github.com/2-si-u) |
-| **LEE0202020** | 베이비샵(상품 · 장바구니 · 주문 · 결제 · 리뷰 · 문의 · 쿠폰), 정부 지원 정책 수집 | [@LEE0202020](https://github.com/LEE0202020) |
-| **sehwan-kim** | 프로젝트 초기 구조 세팅 (DB · Redis · 보안 · 인증 공통 모듈) | [@sehwan-kim](https://github.com/sehwan-kim) |
+| **jin05103-prog** | 의료진 웹 전반 (온보딩 · 면허 제출, 대시보드, 산모 연결 · 상세, 검진 기록 작성 · 정정, 위험도, 방문 일정, 공유 기록 열람) | [@jin05103-prog](https://github.com/jin05103-prog) |
+| **shoh03** | 산모 관리 종료 처리, 예측 결과 안내 · 산모 메뉴 개선 | [@shoh03](https://github.com/shoh03) |
 
 ---
 
